@@ -45,5 +45,7 @@ Tournament CLI prints simulation throughput (LOB steps/sec) and side-by-side sco
 - **10x Bottleneck & Remediation:** At 10x multi-venue order flow (60k+ LOB events/sec) or multi-instrument portfolios, Python `max(dict.keys())` BBO lookup and per-step cancel/replace loops become $O(P)$ bottlenecks. Remediation: maintain sorted price ladders via C++/Rust `BTreeMap` or Fenwick/heap structures with incremental quote modification (`amend`) instead of full cancel-replace.
 
 ## 8. AI Assistance Audit Log (Mandatory)
-- **Tools Used:** Gemini 4 Hydrogen (High) via Antigravity agentic environment.
-- **Defect Diagnosed & Fixed:** Initial Avellaneda-Stoikov parameterization set order-arrival decay $\kappa = 1.6$ (appropriate for unit-dollar spreads, not `$0.01`-ticked `$100` instruments), producing a 61-tick half-spread (`0.61`) that caused `ADV_MM` to sit uncompetitive and record `0.0` PnL in tournament tests; additionally `AgentAccount.cash` defaulted to `1_000_000` regardless of `initial_cash`. Diagnosed via invariant tests, fixed `AgentAccount.__post_init__`, and recalibrated $\kappa = 44.0$ (unit-consistent inverse-dollar scale) with gated toxicity thresholds.
+
+Your current document says:
+- Gemini 4 Hydrogen (High)
+- Antigravity agentic environment
