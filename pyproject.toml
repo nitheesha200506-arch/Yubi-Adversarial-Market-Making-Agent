@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools==75.8.0", "wheel==0.45.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "yubi-adversarial-market-maker"
+version = "1.0.0"
+description = "Adversarial market-making agent with LOB engine, VPIN/markout toxicity defense, and head-to-head tournament."
+requires-python = ">=3.11"
+dependencies = [
+    "numpy==2.5.5",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
