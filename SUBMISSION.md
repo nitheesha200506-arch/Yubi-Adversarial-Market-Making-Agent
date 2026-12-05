@@ -1,8 +1,8 @@
 **Submission Header:** Problem 3 – Adversarial Market-Making Agent
-**Candidate Name:** [Nitheesha Pamuru]
-**Institution & Roll Identifier:** [VIT-AP | 23BCE20335]
-**GitHub Repository Link:** [[Public GitHub Repository URL](https://github.com/nitheesha200506-arch/Yubi-Adversarial-Market-Making-Agent)]
-**Target Commit Hash:** [1234567]
+**Candidate Name:** Nitheesha Pamuru
+**Institution & Roll Identifier:** VIT-AP | 23BCE20335
+**GitHub Repository Link:** (https://github.com/nitheesha200506-arch/Yubi-Adversarial-Market-Making-Agent)
+**Target Commit Hash:** 1234567
 
 ## 1. Problem Definition
 Automated market makers earn the bid-ask spread from uninformed flow but suffer severe adverse selection when informed snipers and directional sweepers pick off stale quotes ahead of latent price jumps. The challenge is architecting a profitable quoting agent resilient to toxic flow without peeking at latent fair value.
