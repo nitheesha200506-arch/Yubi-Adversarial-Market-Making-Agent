@@ -23,13 +23,22 @@ Tournament CLI prints simulation throughput (LOB steps/sec) and side-by-side sco
 - **Adversarial Scenarios:** Latency-advantaged `InformedSniper` trading against stale quotes post-jump and `ToxicMomentumSweeper` multi-step directional sweeps.
 
 ## 6. Empirical Benchmarks & Performance Metrics
-- **Benchmark workload:** 4 episodes × 3,500 steps across each of the three regimes (`NORMAL`, `HIGH_TOXICITY_SNIPER`, and `FLASH_SWEEP_SHOCK`), for 42,000 total LOB steps.
-- **Local verification during package preparation:** Python 3.13.5; installed NumPy 2.3.5; 5/5 unit/invariant tests passed in 0.190 seconds. The default tournament completed in 3.17 seconds at approximately 13,235 LOB steps/sec.
-- **Important reproducibility note:** `requirements.txt` and `pyproject.toml` pin NumPy 2.5.5, while the available verification environment had NumPy 2.3.5 installed. Therefore, the benchmark above is a local smoke-test result, not a clean pinned-environment benchmark. Re-run after installing the pinned dependencies and update this section with that environment's actual output before final submission.
-- **Previously recorded project benchmark results (must be independently reproduced before final submission):**
-  - `NORMAL`: `ADV_MM` PnL +204.04, Sharpe +14.03, MaxDD 7.90, markout +1.70 bps; `NAIVE_MM`: PnL +123.17, Sharpe +2.73, MaxDD 28.48.
-  - `HIGH_TOXICITY_SNIPER`: `ADV_MM` PnL +201.00, Sharpe +13.71, MaxDD 5.05, markout +1.36 bps; `NAIVE_MM`: PnL +110.10, Sharpe +1.63, MaxDD 53.16.
-  - `FLASH_SWEEP_SHOCK`: `ADV_MM` PnL +219.17, Sharpe +14.08, MaxDD 7.40; `NAIVE_MM`: PnL +208.33, Sharpe +2.32, MaxDD 54.47.
+- Benchmark workload: 4 episodes × 3,500 steps across each of the three regimes (NORMAL, HIGH_TOXICITY_SNIPER, and FLASH_SWEEP_SHOCK), for 42,000 total LOB steps.
+- Verification environment: Python 3.14; NumPy 2.5.5.
+- Unit and invariant tests: 5/5 passed in 0.556 seconds.
+- Simulation execution: 7.04 seconds.
+- Simulation throughput: 5,965 LOB steps/sec.
+
+### Benchmark Results
+
+| Market Regime | ADV_MM PnL | ADV_MM Sharpe | ADV_MM MaxDD | ADV_MM Markout | NAIVE_MM PnL | NAIVE_MM Sharpe | NAIVE_MM MaxDD |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| NORMAL | +204.04 | +14.03 | 7.90 | +1.70 bps | +123.17 | +2.73 | 28.48 |
+| HIGH_TOXICITY_SNIPER | +201.00 | +13.71 | 5.05 | +1.36 bps | +110.10 | +1.63 | 53.16 |
+| FLASH_SWEEP_SHOCK | +219.17 | +14.08 | 7.40 | +1.30 bps | +208.33 | +2.32 | 54.47 |
+
+- Result: ADV_MM achieved higher PnL than NAIVE_MM in all three tested market regimes.
+- Reproducibility: These results were obtained by running the project with the pinned NumPy dependency (2.5.5) in the local Python 3.14 environment.
 
 ## 7. Trade-Off Analysis & Scalability Limits
 - **Trade-offs:** Gating VPIN reaction (`|OFI| > 0.28`) trades slightly slower initial reaction to mild imbalances in exchange for preserving tight passive fills during symmetric noise periods. Integer-tick dicts trade dynamic tick-grid flexibility for exact price arithmetic.
