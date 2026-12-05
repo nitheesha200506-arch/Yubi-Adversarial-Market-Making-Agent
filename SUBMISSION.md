@@ -24,9 +24,12 @@ Tournament CLI prints simulation throughput (LOB steps/sec) and side-by-side sco
 
 ## 6. Empirical Benchmarks & Performance Metrics
 - Benchmark workload: 4 episodes × 3,500 steps across each of the three regimes (NORMAL, HIGH_TOXICITY_SNIPER, and FLASH_SWEEP_SHOCK), for 42,000 total LOB steps.
-- Verification environment: Docker Desktop, Python 3.12 (container).
-- Simulation execution: 7.87 seconds.
-- Simulation throughput: 5,337 LOB steps/sec.
+<<<<<<< HEAD
+- Verification environment: Python 3.14; NumPy 2.5.5.
+- Unit and invariant tests: 5/5 passed in 0.556 seconds.
+- Simulation execution: 7.04 seconds.
+- Simulation throughput: 5,965 LOB steps/sec.
+>>>>>>> e6eed5dfc9d2ea50eb326caaee3498797d90d89d
 
 ### Benchmark Results
 
@@ -45,12 +48,9 @@ Tournament CLI prints simulation throughput (LOB steps/sec) and side-by-side sco
 
 ## 8. AI Assistance Audit Log (Mandatory)
 
-- **Tools Used:** Gemini, Antigravity, and ChatGPT (include only tools actually used).
-- **AI Assistance:** AI tools were used for code development,
-  debugging, documentation, and reviewing implementation decisions.
-- **Issue Identification:** During development, AI-generated
-  suggestions were reviewed against the actual project behavior
-  and automated test results.
-- **Correction:** Incorrect suggestions were not accepted blindly.
-  The implementation was checked, corrected, and validated
-  through repeated testing.
+<<<<<<< HEAD
+- **Tools Used:** Gemini, Antigravity, and ChatGPT.
+- **AI Assistance:** AI tools were used for code development, debugging, documentation, and reviewing implementation decisions.
+- **Issue Identification:** AI-generated suggestions were checked against the actual project behavior and automated test results.
+- **Correction:** Incorrect suggestions were not accepted blindly. The implementation was reviewed, corrected, and validated through repeated testing.
+>>>>>>> e6eed5dfc9d2ea50eb326caaee3498797d90d89d
