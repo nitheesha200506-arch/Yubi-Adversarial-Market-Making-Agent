@@ -49,6 +49,7 @@ Tournament CLI prints simulation throughput (LOB steps/sec) and side-by-side sco
 Your current document says:
 - Gemini 4 Hydrogen (High)
 - Antigravity agentic environment
+  
 The assignment requires you to explain:
 - Which AI tools you used.
 - One example where AI generated incorrect logic.
