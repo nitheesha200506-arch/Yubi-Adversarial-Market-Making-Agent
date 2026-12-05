@@ -1,8 +1,8 @@
-**Submission Header:** Problem 3 – Adversarial Market-Making Agent
+﻿**Submission Header:** Problem 3 - Adversarial Market-Making Agent
 **Candidate Name:** Nitheesha Pamuru
 **Institution & Roll Identifier:** VIT-AP | 23BCE20335
 **GitHub Repository Link:** (https://github.com/nitheesha200506-arch/Yubi-Adversarial-Market-Making-Agent)
-**Target Commit Hash:**  8a82001808670f58b5361e003fd1e86b523bb1c5
+**Target Commit Hash:**  fe0aae9aec40a0d8552c9522149e3f4b83e73273
 
 ## 1. Problem Definition
 Automated market makers earn the bid-ask spread from uninformed flow but suffer severe adverse selection when informed snipers and directional sweepers pick off stale quotes ahead of latent price jumps. The challenge is architecting a profitable quoting agent resilient to toxic flow without peeking at latent fair value.
@@ -23,13 +23,12 @@ Tournament CLI prints simulation throughput (LOB steps/sec) and side-by-side sco
 - **Adversarial Scenarios:** Latency-advantaged `InformedSniper` trading against stale quotes post-jump and `ToxicMomentumSweeper` multi-step directional sweeps.
 
 ## 6. Empirical Benchmarks & Performance Metrics
-- Benchmark workload: 4 episodes × 3,500 steps across each of the three regimes (NORMAL, HIGH_TOXICITY_SNIPER, and FLASH_SWEEP_SHOCK), for 42,000 total LOB steps.
-<<<<<<< HEAD
+- Benchmark workload: 4 episodes Ã— 3,500 steps across each of the three regimes (NORMAL, HIGH_TOXICITY_SNIPER, and FLASH_SWEEP_SHOCK), for 42,000 total LOB steps.
+Your benchmark section should retain:
 - Verification environment: Python 3.14; NumPy 2.5.5.
 - Unit and invariant tests: 5/5 passed in 0.556 seconds.
 - Simulation execution: 7.04 seconds.
 - Simulation throughput: 5,965 LOB steps/sec.
->>>>>>> e6eed5dfc9d2ea50eb326caaee3498797d90d89d
 
 ### Benchmark Results
 
@@ -48,9 +47,9 @@ Tournament CLI prints simulation throughput (LOB steps/sec) and side-by-side sco
 
 ## 8. AI Assistance Audit Log (Mandatory)
 
-<<<<<<< HEAD
 - **Tools Used:** Gemini, Antigravity, and ChatGPT.
 - **AI Assistance:** AI tools were used for code development, debugging, documentation, and reviewing implementation decisions.
 - **Issue Identification:** AI-generated suggestions were checked against the actual project behavior and automated test results.
 - **Correction:** Incorrect suggestions were not accepted blindly. The implementation was reviewed, corrected, and validated through repeated testing.
->>>>>>> e6eed5dfc9d2ea50eb326caaee3498797d90d89d
+
+
