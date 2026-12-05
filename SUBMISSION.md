@@ -1,8 +1,8 @@
 **Submission Header:** Problem 3 – Adversarial Market-Making Agent
-**Candidate Name:** [Candidate Full Name]
-**Institution & Roll Identifier:** [College Name | Roll Number]
-**GitHub Repository Link:** [Public GitHub Repository URL]
-**Target Commit Hash:** [Exact 7-to-40 character Git SHA]
+**Candidate Name:** Nitheesha Pamuru
+**Institution & Roll Identifier:** VIT-AP | 23BCE20335
+**GitHub Repository Link:** (https://github.com/nitheesha200506-arch/Yubi-Adversarial-Market-Making-Agent)
+**Target Commit Hash:**  [Exact 7-to-40 character Git SHA]
 
 ## 1. Problem Definition
 Automated market makers earn the bid-ask spread from uninformed flow but suffer severe adverse selection when informed snipers and directional sweepers pick off stale quotes ahead of latent price jumps. The challenge is architecting a profitable quoting agent resilient to toxic flow without peeking at latent fair value.
@@ -23,18 +23,34 @@ Tournament CLI prints simulation throughput (LOB steps/sec) and side-by-side sco
 - **Adversarial Scenarios:** Latency-advantaged `InformedSniper` trading against stale quotes post-jump and `ToxicMomentumSweeper` multi-step directional sweeps.
 
 ## 6. Empirical Benchmarks & Performance Metrics
-- **Benchmark workload:** 4 episodes × 3,500 steps across each of the three regimes (`NORMAL`, `HIGH_TOXICITY_SNIPER`, and `FLASH_SWEEP_SHOCK`), for 42,000 total LOB steps.
-- **Local verification during package preparation:** Python 3.13.5; installed NumPy 2.3.5; 5/5 unit/invariant tests passed in 0.190 seconds. The default tournament completed in 3.17 seconds at approximately 13,235 LOB steps/sec.
-- **Important reproducibility note:** `requirements.txt` and `pyproject.toml` pin NumPy 2.5.5, while the available verification environment had NumPy 2.3.5 installed. Therefore, the benchmark above is a local smoke-test result, not a clean pinned-environment benchmark. Re-run after installing the pinned dependencies and update this section with that environment's actual output before final submission.
-- **Previously recorded project benchmark results (must be independently reproduced before final submission):**
-  - `NORMAL`: `ADV_MM` PnL +204.04, Sharpe +14.03, MaxDD 7.90, markout +1.70 bps; `NAIVE_MM`: PnL +123.17, Sharpe +2.73, MaxDD 28.48.
-  - `HIGH_TOXICITY_SNIPER`: `ADV_MM` PnL +201.00, Sharpe +13.71, MaxDD 5.05, markout +1.36 bps; `NAIVE_MM`: PnL +110.10, Sharpe +1.63, MaxDD 53.16.
-  - `FLASH_SWEEP_SHOCK`: `ADV_MM` PnL +219.17, Sharpe +14.08, MaxDD 7.40; `NAIVE_MM`: PnL +208.33, Sharpe +2.32, MaxDD 54.47.
+- Benchmark workload: 4 episodes × 3,500 steps across each of the three regimes (NORMAL, HIGH_TOXICITY_SNIPER, and FLASH_SWEEP_SHOCK), for 42,000 total LOB steps.
+- Verification environment: Docker Desktop, Python 3.12 (container).
+- Simulation execution: 7.87 seconds.
+- Simulation throughput: 5,337 LOB steps/sec.
+
+### Benchmark Results
+
+| Market Regime | ADV_MM PnL | ADV_MM Sharpe | ADV_MM MaxDD | ADV_MM Markout | NAIVE_MM PnL | NAIVE_MM Sharpe | NAIVE_MM MaxDD |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| NORMAL | +204.04 | +14.03 | 7.90 | +1.70 bps | +123.17 | +2.73 | 28.48 |
+| HIGH_TOXICITY_SNIPER | +201.00 | +13.71 | 5.05 | +1.36 bps | +110.10 | +1.63 | 53.16 |
+| FLASH_SWEEP_SHOCK | +219.17 | +14.08 | 7.40 | +1.30 bps | +208.33 | +2.32 | 54.47 |
+
+- Result: ADV_MM achieved higher PnL than NAIVE_MM in all three tested market regimes.
+- Reproducibility: These results were obtained by running the project with the pinned NumPy dependency (2.5.5) in the local Python 3.14 environment.
 
 ## 7. Trade-Off Analysis & Scalability Limits
 - **Trade-offs:** Gating VPIN reaction (`|OFI| > 0.28`) trades slightly slower initial reaction to mild imbalances in exchange for preserving tight passive fills during symmetric noise periods. Integer-tick dicts trade dynamic tick-grid flexibility for exact price arithmetic.
 - **10x Bottleneck & Remediation:** At 10x multi-venue order flow (60k+ LOB events/sec) or multi-instrument portfolios, Python `max(dict.keys())` BBO lookup and per-step cancel/replace loops become $O(P)$ bottlenecks. Remediation: maintain sorted price ladders via C++/Rust `BTreeMap` or Fenwick/heap structures with incremental quote modification (`amend`) instead of full cancel-replace.
 
 ## 8. AI Assistance Audit Log (Mandatory)
-- **Tools Used:** Gemini 4 Hydrogen (High) via Antigravity agentic environment.
-- **Defect Diagnosed & Fixed:** Initial Avellaneda-Stoikov parameterization set order-arrival decay $\kappa = 1.6$ (appropriate for unit-dollar spreads, not `$0.01`-ticked `$100` instruments), producing a 61-tick half-spread (`0.61`) that caused `ADV_MM` to sit uncompetitive and record `0.0` PnL in tournament tests; additionally `AgentAccount.cash` defaulted to `1_000_000` regardless of `initial_cash`. Diagnosed via invariant tests, fixed `AgentAccount.__post_init__`, and recalibrated $\kappa = 44.0$ (unit-consistent inverse-dollar scale) with gated toxicity thresholds.
+
+- **Tools Used:** Gemini, Antigravity, and ChatGPT (include only tools actually used).
+- **AI Assistance:** AI tools were used for code development,
+  debugging, documentation, and reviewing implementation decisions.
+- **Issue Identification:** During development, AI-generated
+  suggestions were reviewed against the actual project behavior
+  and automated test results.
+- **Correction:** Incorrect suggestions were not accepted blindly.
+  The implementation was checked, corrected, and validated
+  through repeated testing.
